@@ -1,5 +1,30 @@
 # SDE ISO build state
 
+## 0.1.23 (serenity 0.1.0-r13: opacity and window-frame fixes)
+
+```
+/home/jmalcolm/Projects/halcyon-installer/halcyon-linux-x86_64-LIVE-20261129-sde.iso
+```
+
+- Size: 2043238400 bytes (1.9 GiB)
+- SHA-256: 53e04bde153e1756eba786fad6d57091bda55e5fd71b6cb8cbec24d6dd7ff6fb
+- Volume ID: HALCYON_LIVE
+- Release tag: 0.1.23
+- GitHub release asset headroom: 104,245,248 bytes under the 2 GiB limit.
+
+- The live image carries `serenity-desktop`, `serenity-apps`, `serenity-lagom`
+  and `serenity-desktop-man` 0.1.0-r13.
+- Opacity: WindowServer keeps the area behind alpha clients transparent, so
+  Terminal's background opacity blends with the desktop; LibWM reloads a
+  config domain when another process rewrites it, so a running Terminal
+  follows opacity changes from Terminal Settings.
+- Window frame: `serenity_toplevel.set_frameless` (protocol version 5) lets
+  `Window::set_frameless` drive the compositor frame; Eyes' "Show Window
+  Frame" action now removes and restores the frame.
+- The SerenityOS pin is the rebased pre-wallpaper commit `cd727267`.
+- The package split is unchanged: desktop programs in `serenity-desktop`,
+  applications in `serenity-apps`, shared libraries in `serenity-lagom`.
+
 ## 0.1.22 (installer dialog and table layout fix)
 
 ```
