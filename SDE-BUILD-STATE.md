@@ -1,5 +1,38 @@
 # SDE ISO build state
 
+## 0.1.24 (serenity 0.1.0-r14, installer desktop launch and mount fix, herdr)
+
+```
+/home/jmalcolm/Projects/halcyon-installer/halcyon-linux-x86_64-LIVE-20261129-sde-r2.iso
+```
+
+- Size: 2088613888 bytes (1.9 GiB)
+- SHA-256: 728ef33744b9061a9821f4e66120fdb446c9a2870f816dd08283bacf6d0c8823
+- Volume ID: HALCYON_LIVE
+- Release tag: 0.1.24
+- GitHub release asset headroom: 58,869,760 bytes under the 2 GiB limit.
+
+- The live image carries `serenity-desktop`, `serenity-apps`, `serenity-lagom`
+  and `serenity-desktop-man` 0.1.0-r14, plus `halcyon-setup` 0.1.0-r24.
+- Frameless windows now hide their menu bar (LibWM `window_menubar_visible()`
+  returns false while frameless); Eyes' "Show Window Frame" action hides both
+  the frame and its menu bar.
+- WindowServer implements `serenity_toplevel.set_position` (protocol v6) and
+  the HiDPI pointer/pre-show placement fixes.
+- The FileManager executes executable desktop launchers directly, so the live
+  desktop's `Install Halcyon Linux` icon starts the installer instead of
+  opening the script in Text Editor.
+- `halcyon-setup` r24 releases target partitions itself (swapoff, then
+  `umount -f`, then a lazy umount) instead of failing when Partition Editor
+  left them mounted.
+- `herdr` 0.9.5-r0 is installed in the live image.
+
+- Verified in QEMU/KVM: the desktop icon opens Halcyon Setup; the live root's
+  `/usr/lib/apk/db/installed` lists the r14 packages, `halcyon-setup` r24 and
+  `herdr`; a full installation on a blank 16 GiB disk reaches "Setup complete
+  — Halcyon Linux has been installed successfully"; the installed disk boots
+  to the SDE desktop.
+
 ## 0.1.23 (serenity 0.1.0-r13: opacity and window-frame fixes)
 
 ```
