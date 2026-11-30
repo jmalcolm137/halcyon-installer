@@ -1,5 +1,39 @@
 # SDE ISO build state
 
+## 0.1.25 (shell PATH for live and installed, shared 3D models)
+
+```
+/home/jmalcolm/Projects/halcyon-installer/halcyon-linux-x86_64-LIVE-20261129-sde-r5.iso
+```
+
+- Size: 2089482240 bytes (1.9 GiB)
+- SHA-256: e5aee3c072a6de41dccb63bcd6b2edc9a45947045d9983229396caac35973f89
+- Volume ID: HALCYON_LIVE
+- Release tag: 0.1.25
+- GitHub release asset headroom: 58,001,408 bytes under the 2 GiB limit.
+
+- `base-files` 0.2-r6 installs the shell configuration instead of relying on
+  the live overlay: `/etc/profile`, `/etc/environment` (`ENV=/etc/mkshrc`),
+  `/etc/mkshrc`, `/etc/bash/bashrc`, a `/usr/lib/profile.d` fallback, and the
+  `/usr/local/bin/halcyon-shell` wrapper registered in `shells.d`.
+- `serenity` 0.1.0-r15 exports `ENV` from the SDE session launcher and installs
+  the 3D models under `/usr/lib/sde/share/res/3D Models`. 3D File Viewer
+  defaults to the shared `teapot.obj` and the man page names the same path.
+- `halcyon-setup` 0.1.0-r25 creates users with `/usr/local/bin/halcyon-shell`,
+  which exports `ENV=/etc/mkshrc` and execs `/bin/sh` (the SDE Terminal drops
+  `ENV`, so this mirrors the live image's `live-sh`).
+
+- Verified live: `echo $PATH`, `sh -lc`, `sh -ic`, `bash -lc` and `bash -ic`
+  all report `/usr/local/bin:/usr/gnubin:/usr/bin`.
+- Verified installed: `$SHELL=/usr/local/bin/halcyon-shell`,
+  `$ENV=/etc/mkshrc`, and the same PATH in interactive/login mksh and bash;
+  the full install completes and the installed disk boots to the SDE desktop.
+- Models verified in live and installed systems at
+  `/usr/lib/sde/share/res/3D Models` (`teapot.obj`, `teapot.bmp`,
+  `ladyball.obj`, `tuba.obj`), and the viewer binary defaults to that path.
+  QEMU has no DRI device, so the viewer segfaults at Mesa GL initialization in
+  the VM; rendering could not be visually confirmed there.
+
 ## 0.1.24 (serenity 0.1.0-r14, installer desktop launch and mount fix, herdr)
 
 ```
