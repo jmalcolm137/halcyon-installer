@@ -1,5 +1,34 @@
 # SDE ISO build state
 
+## 0.1.26 (3D File Viewer: LibSoftGPU default and shared models)
+
+```
+/home/jmalcolm/Projects/halcyon-installer/halcyon-linux-x86_64-LIVE-20261130-sde.iso
+```
+
+- Size: 2089502720 bytes (1.9 GiB)
+- SHA-256: 592d164462cb8fdb9c9525ad65dc43de3981a165ddd05dd198c9f81ee2e7dc50
+- Volume ID: HALCYON_LIVE
+- Release tag: 0.1.26
+- GitHub release asset headroom: 57,980,928 bytes under the 2 GiB limit.
+
+- `serenity` 0.1.0-r16: LibGL no longer auto-selects the Mesa/EGL backend for
+  `GL::create_context`; **LibSoftGPU** is the default again and
+  `LIBGL_GPU_DRIVER=eglgpu` remains the opt-in for hardware/EGL setups. This
+  removes the 3D File Viewer segfault at Mesa EGL initialization
+  (`Could not get DRI3 device`) on systems/VM without a usable EGL device.
+- 3D models are installed at `/usr/lib/sde/share/res/3D Models`; the viewer
+  defaults to the shared `teapot.obj` and the man page names the same path.
+- Carries base-files 0.2-r6, halcyon-setup 0.1.0-r25, `herdr` 0.9.5-r0, and
+  the live/installed shell PATH fix.
+
+- Verified in QEMU/KVM, live and installed:
+  - 3DFileViewer opens `/usr/lib/sde/share/res/3D Models/teapot.obj` and
+    renders the teapot via LibSoftGPU (no Mesa error, no crash).
+  - `echo $PATH`, `sh -lc`, `sh -ic`, `bash -lc` and `bash -ic` all report
+    `/usr/local/bin:/usr/gnubin:/usr/bin`.
+  - A full install completes and the installed disk boots to the SDE desktop.
+
 ## 0.1.25 (shell PATH for live and installed, shared 3D models)
 
 ```
