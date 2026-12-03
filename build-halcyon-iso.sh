@@ -109,7 +109,7 @@ if [ "$IMAGE" = "sde" ]; then
     (cd "$CPORTS" && ./cbuild -b "$BLDROOT" -j "$JOBS" \
         pkg halcyon-extra/serenity-desktop)
 
-    msg "Building the ladybird-sde browser..."
+    msg "Building Ladybird (SDE and upstream frontends)..."
     (cd "$CPORTS" && ./cbuild -b "$BLDROOT" -j "$JOBS" \
         pkg halcyon-extra/ladybird-sde)
 
