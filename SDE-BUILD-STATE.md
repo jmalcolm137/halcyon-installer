@@ -1,5 +1,38 @@
 # SDE ISO build state
 
+## 0.1.27 (SDE r18 and Ladybird SDE r2)
+
+```
+/home/jmalcolm/Projects/halcyon-installer/halcyon-linux-x86_64-LIVE-20261204-sde.iso
+```
+
+- Size: 2100498432 bytes (2.0 GiB)
+- SHA-256: 010eaa8fe50598f3b0b345909b9ac9d38ed77fe1ad7830850432df891da18bbb
+- Volume ID: HALCYON_LIVE
+- Release tag: 0.1.27
+- GitHub release asset headroom: 46,985,216 bytes under the 2 GiB limit.
+
+- `serenity` 0.1.0-r18 (SDE `0de241c`, libgui-wayland `19bfb8e`):
+  the xdg-desktop-portal backend now receives the session `WAYLAND_DISPLAY`,
+  fixing the file picker. The desktop also carries the AT-SPI accessibility
+  manager, `liblagom-accessibility`, `sde-supervise-applet`, the event-driven
+  idle loop, and the updated 3D File Viewer default-model patch.
+  `serenity-desktop` depends on `at-spi2-core` 2.62.1.
+- `ladybird-sde` and `ladybird-engine` 0.1.0_git20261202-r2: the engine host
+  runs with its own per-browser `XDG_RUNTIME_DIR`, and the package depends on
+  `fonts-liberation`, so a stale profile lock or a missing monospace font no
+  longer leaves the frontend waiting for the engine. The engine remains the
+  AVX-optimized build. `ladybird-engine-without-avx` is published in
+  `halcyon-extra` for pre-AVX x86-64 machines (a 2009 Core 2 MacBook Pro) and
+  replaces the optimized engine at the same paths.
+- Carries base-files 0.2-r6, halcyon-setup 0.1.0-r25, herdr 0.9.5-r0, and
+  at-spi2-core 2.62.1-r0.
+
+- Verified: the ISO rootfs contains `serenity-desktop`, `serenity-lagom`, and
+  `serenity-apps` 0.1.0-r18, `ladybird-sde`/`ladybird-engine`
+  0.1.0_git20261202-r2, and the expected base-files/setup/herdr/at-spi2-core
+  versions. The full QEMU boot and install test was not rerun for this build.
+
 ## 0.1.26 (3D File Viewer: LibSoftGPU default and shared models)
 
 ```
