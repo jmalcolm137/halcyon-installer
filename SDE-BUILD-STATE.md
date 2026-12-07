@@ -1,5 +1,40 @@
 # SDE ISO build state
 
+## 0.1.28 (linux-halcyon 7.3.7, Ladybird SDE 20261204)
+
+```
+/home/jmalcolm/Projects/halcyon-installer/halcyon-linux-x86_64-LIVE-20261207-sde.iso
+```
+
+- Size: 2100723712 bytes (2.0 GiB)
+- SHA-256: 4d3ff2c6b4c429feabc08333ea192d787bc05444cff4b74d51e2f1b7b8ba3e42
+- Volume ID: HALCYON_LIVE
+- Release tag: 0.1.28
+- GitHub release asset headroom: 46,759,936 bytes under the 2 GiB limit.
+
+- `linux-halcyon` / `linux-halcyon-devel` 7.3.7-r0: rebased onto CachyOS
+  `cachyos-7.3.7-2`, the newest release supported by both CachyOS and
+  Chimera's `linux-stable` 7.3.7. CachyOS has a 7.3.8 release, but Chimera
+  has not packaged 7.3.8 yet. The Halcyon patch set and x86_64 config are
+  synced with the 7.3.7 base and retain the CachyOS zswap/zram tuning and
+  Apple T2/MacSMC support.
+- Live modules rebuilt for the new ABI: `linux-halcyon-bcachefs-bin`
+  1.39.7.7.3.7-r0 and `linux-halcyon-broadcom-wl-bin`
+  6.30.223.271.7.3.7-r0. Their vermagic is `7.3.7-0-generic`.
+- `ladybird-sde` / `ladybird-engine` 0.1.0_git20261204-r0 (Ladybird SDE
+  `3660f9a`): the per-browser `XDG_RUNTIME_DIR` and session Pulse socket
+  handling remain. `ladybird-engine-without-avx` 20261204-r0 is available in
+  `halcyon-extra` for pre-AVX x86-64 machines.
+- Carries the same `serenity` 0.1.0-r18 desktop, base-files 0.2-r6,
+  halcyon-setup 0.1.0-r25, herdr 0.9.5-r0, and opencode 2.2.5-r2.
+
+- Verified: the ISO rootfs contains `linux-halcyon` 7.3.7-r0,
+  `linux-halcyon-bcachefs-bin` 1.39.7.7.3.7-r0,
+  `linux-halcyon-broadcom-wl-bin` 6.30.223.271.7.3.7-r0,
+  `ladybird-sde`/`ladybird-engine` 0.1.0_git20261204-r0, and the expected
+  SDE/base package versions. QEMU/KVM live boot reached the login prompt with
+  kernel 7.3.7. The full install test was not rerun for this build.
+
 ## 0.1.27 (SDE r18 and Ladybird SDE r2)
 
 ```
