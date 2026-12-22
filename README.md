@@ -5,9 +5,6 @@ It builds on the Chimera Linux `chimera-live` tooling.
 
 ## What Makes Halcyon Linux Special
 
-Halcyon Linux builds on Chimera Linux's clean, modern foundation to deliver a
-distinctive desktop operating system with the following highlights:
-
 * **[Serenity Desktop Environment (SDE)](https://github.com/jmalcolm137/serenity-desktop-environment)** — A Wayland-native desktop environment bringing the SerenityOS user experience, LibGUI toolkit, and integrated applications to Linux.
 * **bcachefs copy-on-write filesystem** — Full live and installed support for the modern `bcachefs` copy-on-write filesystem, including creation, mounting, checking, and repair out of the box.
 * **Full alternative GNU-compatible userland** — A non-GNU base userland (with `uutils-coreutils`, `uutils-findutils`, and `gnu-compat`) that provides full GNU command compatibility without relying on the traditional GNU coreutils stack.
