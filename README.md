@@ -4,6 +4,23 @@ This repository contains tooling to manage creation of Halcyon Linux images.
 It is a fork of the Chimera Linux `chimera-live` tooling. The image creation
 code is kept as close to upstream as possible.
 
+## What Makes Halcyon Linux Special
+
+Halcyon Linux builds on Chimera Linux's clean, modern foundation to deliver a
+distinctive desktop operating system with the following highlights:
+
+* **[Serenity Desktop Environment (SDE)](https://github.com/jmalcolm137/serenity-desktop-environment)** — A Wayland-native desktop environment bringing the SerenityOS user experience, LibGUI toolkit, and integrated applications to Linux.
+* **bcachefs copy-on-write filesystem** — Full live and installed support for the modern `bcachefs` copy-on-write filesystem, including creation, mounting, checking, and repair out of the box.
+* **Full alternative GNU-compatible userland** — A non-GNU base userland (with `uutils-coreutils`, `uutils-findutils`, and `gnu-compat`) that provides full GNU command compatibility without relying on the traditional GNU coreutils stack.
+* **[`xlib-wayland`](https://github.com/jmalcolm137/xlib-wayland)** — A Wayland-native, ABI-compatible implementation of Xlib that allows X11 applications to run as native Wayland applications without Xwayland or the X11 protocol.
+* **musl C library with the latest mimalloc** — Built around the lightweight, standards-compliant musl C library paired with the most recent release of `mimalloc` for high-performance memory allocation.
+* **Rich online application repository** — Dedicated `halcyon-core` and `halcyon-extra` online repositories offering a wide selection of software, including several applications not typically available on musl-based Linux systems.
+* **LibGUI port of the Ladybird web browser** — Includes `ladybird-sde`, a native LibGUI port of the independent Ladybird web browser tailored for the Serenity Desktop Environment.
+* **Native support for Intel-based Apple hardware** — First-class support for Intel Macs, including MacBooks equipped with the Apple T2 Security Chip (kernel support, Apple firmware, automatic Broadcom Wi-Fi driver selection, `t2fanrd` fan control, and `tiny-dfr` Touch Bar support).
+* **Chimera Linux `cports` package development system** — Uses the [`cports`](https://github.com/jmalcolm137/cports) build and packaging system from Chimera Linux for clean, reproducible, sandboxed package development.
+
+## Image and Repository Details
+
 Halcyon installation media are built from the regular Chimera package
 repositories plus the `halcyon-core` and `halcyon-extra` repositories from the
 sibling `cports` checkout. Installation images (`base`, `gnome`, `plasma` and
