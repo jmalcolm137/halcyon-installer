@@ -1,8 +1,7 @@
-# halcyon-live
+# Halcyon Linux Live ISO
 
 This repository contains tooling to manage creation of Halcyon Linux images.
-It is a fork of the Chimera Linux `chimera-live` tooling. The image creation
-code is kept as close to upstream as possible.
+It builds on the Chimera Linux `chimera-live` tooling.
 
 ## What Makes Halcyon Linux Special
 
@@ -21,114 +20,10 @@ distinctive desktop operating system with the following highlights:
 
 ## Image and Repository Details
 
-Halcyon installation media are built from the regular Chimera package
-repositories plus the `halcyon-core` and `halcyon-extra` repositories from the
-sibling `cports` checkout. Installation images (`base`, `gnome`, `plasma` and
-`sde`) include `bcachefs-tools` and the prebuilt `linux-halcyon-bcachefs-bin`
-kernel module, so the live environment can create, mount, fsck and repair
-bcachefs filesystems.
-
-The live environment and the installed target use the online repositories:
+Halcyon Linux is compatible with the repositories from Chimera Linux and also maintains it own repositories.
 
 * `https://repo.halcyon-linux.org/halcyon-core`
 * `https://repo.halcyon-linux.org/halcyon-extra`
-
-They are configured by the `halcyon-repo-core` and `halcyon-repo-extra`
-packages, whose templates live in the `halcyon-core` cports category. Those
-packages install `v3` repository files under `/etc/apk/repositories.d`, so
-apk fetches the signed `Packages.adb` index rather than `APKINDEX.tar.gz`. The
-live image includes both packages and the installer adds them to the target
-world, so the configuration survives reboot. The Chimera repositories come
-from `live-overlay/etc/apk/repositories.d/00-chimera.list`. The image build
-itself still uses the packages built from the sibling `cports` checkout.
-
-The `sde` image is the Serenity Desktop Environment image. It installs
-`serenity-desktop`, the `ladybird-sde` browser, `gnu-compat`, `opencode`,
-the `halcyon-setup` installation wizard, and `sddm` with autologin to the SDE
-Wayland session. The live initramfs creates a dedicated `live` group and adds
-the autologin user to it. The live session also installs a PolicyKit rule that
-lets the active local non-root user use `pkexec` without a desktop
-authentication agent, so Partition Editor and the setup wizard can elevate from
-the live desktop. The rule is installed by the live overlay only, so installed
-systems never see it. It deliberately does not use `polkit.spawn` or
-`subject.isInGroup()`: polkitd 128 crashes in duktape with SIGILL on both, and
-pkexec then fails with "Message recipient disconnected from message bus without
-replying". The rule matches `subject.local`, `subject.active` and
-`subject.user` instead. The SDE session defaults to the `blue-grid.png`
-SerenityOS wallpaper (`serenity-lagom` provides the wallpaper resource).
-`uutils-coreutils` installs the Rust utilities in `/usr/gnubin`, and
-`uutils-findutils` puts `find`, `locate`, `updatedb` and `xargs` alongside
-them. `gnu-compat` pulls in the GNU tools uutils does not implement and links
-them into `/usr/gnubin`. Halcyon's `base-files` (built from `halcyon-core`,
-overriding the Chimera one) puts `/usr/gnubin` on `PATH` after
-`/usr/local/bin` and before `/usr/bin`, for login and interactive shells. The
-live user keeps `/bin/sh` (mksh). The live overlay installs `/etc/mkshrc`,
-which sources the `base-files` PATH fixup; the packages themselves remain
-installer-agnostic and work on a normal Chimera installation. The live image
-also sets `ENV=/etc/mkshrc` in `/etc/environment`
-and uses a small `/usr/local/bin/live-sh` wrapper as the passwd shell, because
-the SDE Terminal filters `ENV` out of the environment it passes to the shell.
-The live initramfs adds that wrapper to the live root's `/etc/shells`; the
-`sddm-autologin` PAM stack runs `pam_shells`, and without the entry SDDM falls
-back to the greeter instead of starting the desktop. The live `anon` and `root`
-passwords are `action` (override with `live-password=` on the kernel command
-line).
-The wrapper sets `ENV` and then execs `/bin/sh`, so the SDE Terminal gets the
-GNU command set without changing the real shell.
-
-`serenity-desktop` installs the Serenity manual tree under `/usr/share/man` so
-the SDE Help app can open its index and application pages. `mklive.sh` fails
-the image build if the SDE prefix exists but
-`/usr/share/man/man7/Help-index.md` is missing.
-
-Every image includes `gnu-compat` (which brings in `uutils-coreutils` and
-`uutils-findutils`), `ckms`, `bcachefs-tools`, the
-`bcachefs-ckms` sources, and `base-shells`. The prebuilt bcachefs and Broadcom
-modules are for the live session only. The installer removes them from the
-target, keeps `bcachefs-ckms` and `broadcom-wl-ckms`, installs
-`linux-halcyon-devel` from the online repositories for the kernel headers, and
-runs the CKMS kernel hook before `update-initramfs`. The installed system's
-modules are therefore built for its own kernel and included in its initramfs.
-
-The live image regenerates `/etc/shells` after applying the overlay. The
-installer regenerates and verifies it again in the target, so `/bin/sh` is
-always a valid login shell after reboot.
-
-The tracked live overlay also ships a `chimera-chroot` override that creates
-the target's `/dev`, `/proc`, `/sys` and `/tmp` mountpoints before mounting
-them, so a freshly formatted root does not fail with "Failed to mount devfs".
-It provides a `default` cursor theme inheriting Adwaita as well; without it the
-SDE's cursor manager loads only the fallback arrow and never shows the resize
-cursors.
-
-The prebuilt module is built with `BCACHEFS_RUST=0`: the Halcyon kernel is
-built without `CONFIG_RUST`, and the vendored Rust support in bcachefs
-1.39.7 generates a target specification that the current rustc rejects when
-the kernel's `CONFIG_RUSTC_VERSION` is 0. The C-only module is an upstream
-supported configuration and works with the current bcachefs on-disk format;
-newer bcachefs releases are expected to require `CONFIG_RUST`.
-
-On x86_64, the installation images use the `linux-halcyon` kernel (CachyOS
-patches plus Apple T2 support) and include the `broadcom-wl` driver and its
-prebuilt module for older Broadcom PCIe Wi-Fi chips, the `firmware-apple`
-package, `t2fanrd` fan control, and the `tiny-dfr` Touch Bar daemon.
-
-Wi-Fi driver selection is automatic at boot. T2 Macs (PCI `106b:1801`) use the
-in-tree `brcmfmac` driver and the Apple firmware; other machines use the
-proprietary `wl` driver and its blacklist for the conflicting in-tree drivers.
-initramfs-tools runs its udev script before the selector, so the
-`broadcom-wl` initramfs hook (shipped by the package) also bakes a static
-blacklist of `b43`, `bcma`, `ssb`, `brcmsmac` and `brcmfmac` into the
-initramfs; otherwise `ssb`/`b43` claim pre-T2 cards such as the 2009 MacBook
-Pro's BCM4322 before `wl` can. The selection is written to `/run/modprobe.d`
-in the initramfs and applied by the `halcyon-wifi` dinit service after the
-real root filesystem is mounted; on non-T2 machines that service also releases
-the card from any in-kernel driver that claimed it and reloads `wl`.
-
-They are mainly intended for handling of distro releases, but can be
-used by advanced users to create their own images. They are also useful
-for creating images for specific devices that are supported but not
-shipped with pre-generated releases.
 
 The following low level scripts are provided:
 
